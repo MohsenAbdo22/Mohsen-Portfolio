@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* ── Custom Theme ─────────────────────────────────── */
+@theme {
+  --color-dark-bg: #0A0A0B;
+  --color-dark-surface: #16161A;
+  --color-accent-purple: #7C3AED;
+  --color-accent-cyan: #06B6D4;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+}
+
+/* ── Base Styles ──────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-dark-bg);
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+  color: #ffffff;
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.7);
+}
+
+/* ── Gradient Text Utility ────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Gradient Border Card ─────────────────────────── */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.5), rgba(6, 182, 212, 0.5));
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* ── Phone Frame ──────────────────────────────────── */
+.phone-frame {
+  width: 220px;
+  height: 440px;
+  border-radius: 36px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.1));
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 60px rgba(124, 58, 237, 0.15),
+    0 0 120px rgba(6, 182, 212, 0.08),
+    inset 0 0 60px rgba(124, 58, 237, 0.05);
+}
+.phone-frame::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(124, 58, 237, 0.06) 40%,
+    rgba(6, 182, 212, 0.06) 70%,
+    transparent 100%
+  );
+}
+
+/* ── Phone Screen Content Bars ────────────────────── */
+.phone-screen-content {
+  position: absolute;
+  top: 50px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1;
+}
+.phone-screen-content .bar {
+  height: 8px;
+  border-radius: 4px;
+  opacity: 0.25;
+}
+.phone-screen-content .bar:nth-child(1) {
+  width: 70%;
+  background: linear-gradient(90deg, var(--color-accent-purple), var(--color-accent-cyan));
+  opacity: 0.4;
+}
+.phone-screen-content .bar:nth-child(2) {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+}
+.phone-screen-content .bar:nth-child(3) {
+  width: 85%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.phone-screen-content .bar:nth-child(4) {
+  width: 60%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.phone-screen-content .bar-block {
+  margin-top: 8px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.phone-screen-content .bar-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.phone-screen-content .bar-pill {
+  flex: 1;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Floating Orbs (hero background) ──────────────── */
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+.floating-orb.purple {
+  background: rgba(124, 58, 237, 0.15);
+}
+.floating-orb.cyan {
+  background: rgba(6, 182, 212, 0.12);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ── Section Divider ──────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 58, 237, 0.3) 30%,
+    rgba(6, 182, 212, 0.3) 70%,
+    transparent
+  );
+}
+
+/* ── Pulse animation for the hire button ──────────── */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(124, 58, 237, 0.4),
+      0 0 30px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 25px rgba(124, 58, 237, 0.6),
+      0 0 50px rgba(6, 182, 212, 0.3);
+  }
+}
+.btn-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
